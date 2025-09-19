@@ -1,0 +1,102 @@
+﻿<Window x:Class="OptionPricingProject.MainWindow"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:OptionPricingProject"
+             mc:Ignorable="d" 
+             Height="706.849" Width="1128.767">
+    <Window.Resources>
+        <DataTemplate x:Key="GraphTemplate">
+            <local:GraphControl/>
+        </DataTemplate>
+    </Window.Resources>
+    <Grid Margin="0,2,2,-23">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1*"/>
+            <ColumnDefinition Width="1*"/>
+            <ColumnDefinition Width="1*"/>
+            <ColumnDefinition Width="1*"/>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="1*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="3*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock  Grid.Row="0" FontWeight="Bold" Text="Start Date" Margin="31,18,10,10" />
+        <DatePicker SelectedDate="{Binding StartDate}" Grid.Column="1" Grid.Row="0" Margin="10,23,10,5"/>
+
+        <TextBlock FontWeight="Bold" Text="Frequency" Margin="72,23,20,5" RenderTransformOrigin="-0.535,1.577" Grid.Column="2"/>
+        <TextBox Text="{Binding RebalanceFrequency}" Margin="10,23,81,5" Grid.Column="3"/>
+
+        <TextBlock FontWeight="Bold" Text="Data Type" Margin="242,28,10,0" Grid.Column="4" RenderTransformOrigin="0.484,0.185"/>
+        <ComboBox ItemsSource="{Binding DataTypes}" SelectedItem="{Binding SelectedDataType}" Grid.Column="5" Grid.Row="0" Margin="10,26,51,2">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding}" />
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+
+        <TextBlock FontWeight="Bold" Text="Option Type" Margin="31,18,10,10" RenderTransformOrigin="-0.463,1.462" Grid.Row="1"/>
+
+        <ComboBox ItemsSource="{Binding FinancialProducts}" SelectedItem="{Binding SelectedOptionType}" Grid.Column="1" Grid.Row="1" Margin="10,12,10,16">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding }" />
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+
+        <TextBlock FontWeight="Bold" Text="Name" Grid.Row="2" Margin="31,18,10,10"/>
+        <TextBox Text="{Binding OptionName}" Grid.Column="1" Grid.Row="2" Margin="10,16,10,12"/>
+
+        <TextBlock FontWeight="Bold" Text="Strike" Grid.Row="3" Margin="31,19,10,10" RenderTransformOrigin="-2.351,3.08"/>
+        <TextBox Grid.Column="1" Grid.Row="3" Text="{Binding Strike}" Margin="10,19,10,10"/>
+
+        <TextBlock FontWeight="Bold" Text="Maturity" Grid.Row="4" Margin="31,16,10,13"/>
+        <DatePicker Grid.Column="1" Grid.Row="4" SelectedDate="{Binding Maturity}" Margin="10,16,10,13"/>
+
+        <TextBlock FontWeight="Bold" Text="Shares Number" Grid.Row="5" Margin="31,18,10,10"/>
+        <TextBox Grid.Column="1" Grid.Row="5" Text="{Binding NumberOfShares}" Margin="10,18,10,10" />
+        <Button Command="{Binding ChooseShares}" Grid.Column="2" Grid.Row="5" Margin="10,18,10,10">Choose shares</Button>
+
+        <TextBlock FontWeight="Bold" Text="Estimators number" Grid.Column="0" Grid.Row="6" Margin="31,19,10,10"/>
+        <TextBox Grid.Column="1"  Grid.Row="6" Text="{Binding EstimationNumber}" Margin="10,19,10,10"/>
+
+        <Button Command="{Binding CreateNewOption}" Grid.Row="7" Margin="31,10,10,18" Grid.ColumnSpan="3">Create New Option</Button>
+
+        <ListBox ItemsSource="{Binding AvailableOptions}" SelectedItem ="{Binding SelectedOption}" Grid.Column="0" Grid.Row="8" Grid.ColumnSpan="3" Margin="31,10,10,0">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding Name}" />
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <Button Command="{Binding LaunchSelectedOption}" Grid.Column="1" Grid.Row="9" Margin="0,15,0,10">Launch Selected Option</Button>
+
+        <TextBlock  FontWeight="Bold" Text="Tracking Error" Grid.Column="0" Grid.Row="10" Margin="31,0,10,30"/>
+        <Label Grid.Column="1" Grid.Row="10" Content="{Binding TrackingError}" FontWeight="Bold" Foreground="Red" Margin="0,0,10,30" HorizontalAlignment="Right" Width="140"/>
+
+        <TextBlock  FontWeight="Bold" Text="PayOff" Grid.Column="2" Grid.Row="10" Margin="31,0,10,30"/>
+        <Label Grid.Column="3" Grid.Row="10" Content="{Binding PayOff}" FontWeight="Bold" Foreground="Red" Margin="0,0,10,30" HorizontalAlignment="Right" Width="140"/>
+
+        <ContentControl Content="{Binding DisplayGraph}" ContentTemplate="{StaticResource GraphTemplate}" Grid.Column="3" Grid.Row="1" Grid.RowSpan="8" Grid.ColumnSpan="3" Margin="19,18,24,0" Height="511" VerticalAlignment="Top"/>
+
+        <Button Command="{Binding LaunchTest}" Grid.Column="4" Grid.Row="9" Margin="198,11,10,10">Launch</Button>
+        <Button Command="{Binding StopTest}" Grid.Column="5"  Grid.Row="9" Margin="0,10,47,11">Stop</Button>
+        <Button Command="{Binding RemoveSelectedOption}" Grid.Column="2"  Grid.Row="9" Margin="27,15,20,11">Remove Selected Option</Button>
+    </Grid>
+</Window>
